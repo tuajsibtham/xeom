@@ -208,9 +208,9 @@
     .links-panel {
       position: relative;
       z-index: 1;
-      min-height: 430px;
+      min-height: 0;
       margin-top: -1px;
-      padding: 24px 25px 30px;
+      padding: 24px 25px 12px;
       border-radius: 21px 21px 0 0;
       background: #fff;
     }
@@ -229,6 +229,8 @@
     .social-link {
       width: min(100%, 76px);
       aspect-ratio: 1;
+      position: relative;
+      isolation: isolate;
       display: grid;
       justify-self: center;
       place-items: center;
@@ -244,11 +246,26 @@
     .social-link svg { width: 52%; height: 52%; max-width: 36px; max-height: 36px; }
     .social-link[aria-disabled="true"] { cursor: pointer; }
     .social-label { color: #59665f; font-size: 10px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; }
-    .terms-panel { margin-top: 21px; padding-top: 19px; border-top: 1px solid #eef0ed; }
-    .terms-heading { margin: 0; font-size: 16px; font-weight: 820; letter-spacing: -.04em; }
-    .terms-summary { margin: 7px 0 0; color: #68736d; font-size: 11px; line-height: 1.65; }
+    .terms-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eef0ed; }
+    .terms-heading {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -.015em;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    .terms-summary {
+      margin: 7px 0 0;
+      color: #68736d;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 11px;
+      line-height: 1.65;
+    }
     .profile-footer {
-      padding: 22px 15px calc(22px + env(safe-area-inset-bottom));
+      padding: 6px 15px calc(16px + env(safe-area-inset-bottom));
       color: #939b96;
       font-size: 10px;
       text-align: center;
@@ -333,6 +350,20 @@
       .links-panel { padding-right: 17px; padding-left: 17px; }
       .social-links { gap: 8px; }
     }
+    @media (max-width: 559px) {
+      .links-panel {
+        min-height: 0;
+        padding-bottom: 12px;
+      }
+      .terms-panel {
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .profile-footer {
+        padding-top: 6px;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -376,25 +407,25 @@
       </div>
       <div class="social-links" id="contact-links" role="group" aria-label="Các kênh liên hệ" data-i18n-aria="contactLinksLabel">
         <div class="social-item">
-          <a class="social-link" style="--service-color:#fff;--service-bg:#25D366" data-channel="whatsapp" href="#contact-links" aria-label="Liên hệ qua WhatsApp" data-i18n-aria="whatsappLinkLabel">
+          <a class="social-link" style="--service-color:#fff;--service-bg:#25D366;--service-saber:#25D366" data-channel="whatsapp" href="#contact-links" aria-label="Liên hệ qua WhatsApp" data-i18n-aria="whatsappLinkLabel">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9 8.5c.6 2.4 2.1 3.9 4.5 4.5l1-1 1.7.7-.3 1.7c-.2.5-.8.8-1.4.7-3.9-.7-6.1-2.9-6.8-6.8-.1-.6.2-1.2.7-1.4l1.7-.3.7 1.7-1.1 1Z" fill="currentColor"></path></svg>
           </a>
           <span class="social-label" data-contact-label="whatsapp">WhatsApp</span>
         </div>
         <div class="social-item">
-          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#38b8ff,#147be8)" data-channel="zalo" href="#contact-links" aria-label="Liên hệ qua Zalo" data-i18n-aria="zaloLinkLabel">
+          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#38b8ff,#147be8);--service-saber:#38b8ff" data-channel="zalo" href="#contact-links" aria-label="Liên hệ qua Zalo" data-i18n-aria="zaloLinkLabel">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5v-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><text x="7.1" y="11.4" fill="currentColor" font-size="5.1" font-family="Arial,sans-serif" font-weight="700">Zalo</text></svg>
           </a>
           <span class="social-label" data-contact-label="zalo">Zalo</span>
         </div>
         <div class="social-item">
-          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#5b8df3,#0866ff)" data-channel="facebook" href="#contact-links" aria-label="Liên hệ qua Facebook" data-i18n-aria="facebookLinkLabel">
+          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#5b8df3,#0866ff);--service-saber:#0866ff" data-channel="facebook" href="#contact-links" aria-label="Liên hệ qua Facebook" data-i18n-aria="facebookLinkLabel">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6V10H7.5v3h2.9v8H14Z"></path></svg>
           </a>
           <span class="social-label" data-contact-label="facebook">Facebook</span>
         </div>
         <div class="social-item">
-          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#55dd78,#20b85a)" data-channel="phone" href="#contact-links" aria-label="Gọi điện đặt xe" data-i18n-aria="phoneLinkLabel">
+          <a class="social-link" style="--service-color:#fff;--service-bg:linear-gradient(145deg,#55dd78,#20b85a);--service-saber:#20b85a" data-channel="phone" href="#contact-links" aria-label="Gọi điện đặt xe" data-i18n-aria="phoneLinkLabel">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.3 3.8 10 3l2 4.6-2 1.6a15 15 0 0 0 4.8 4.8l1.6-2 4.6 2-.8 2.7c-.4 1.4-1.8 2.3-3.2 2-6.7-1.4-11.4-6.1-12.8-12.8-.3-1.4.6-2.8 2-3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
           <span class="social-label" data-contact-label="phone">Điện thoại</span>
