@@ -127,6 +127,9 @@
     .field-row input:focus, .field-row textarea:focus { border-color: #6d9477; box-shadow: 0 0 0 3px #8db99625; }
     .images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
     .image-card { min-width: 0; padding: 13px; }
+    .contact-fields { margin-top: 20px; }
+    .contact-fields > p { margin: -4px 0 12px; color: #78827d; font-size: 11px; line-height: 1.5; }
+    .contact-fields .field-row input { min-height: 42px; }
     .image-card p { min-height: 31px; margin: -4px 0 11px; color: #78827d; font-size: 10px; line-height: 1.45; }
     .image-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .image-button, .clear-button {
@@ -218,6 +221,29 @@
       </div>
       <div id="text-fields"></div>
 
+      <section class="field-card contact-fields" aria-labelledby="contact-settings-title">
+        <h3 id="contact-settings-title">Liên kết liên hệ</h3>
+        <p>Nhập số điện thoại hoặc URL hồ sơ cho từng kênh. Để trống kênh nào thì nút tương ứng sẽ báo chưa được cấu hình.</p>
+        <div class="field-row">
+          <label>
+            <span>WhatsApp · mã quốc gia + số, chỉ chữ số</span>
+            <input id="contact-whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="84901234567" disabled>
+          </label>
+          <label>
+            <span>Zalo · số điện thoại hoặc URL hồ sơ</span>
+            <input id="contact-zalo" type="text" inputmode="url" autocomplete="url" placeholder="0901234567 hoặc https://zalo.me/…" disabled>
+          </label>
+          <label>
+            <span>Facebook · URL trang hoặc hồ sơ</span>
+            <input id="contact-facebook" type="url" inputmode="url" autocomplete="url" placeholder="https://facebook.com/…" disabled>
+          </label>
+          <label>
+            <span>Điện thoại · số quốc tế</span>
+            <input id="contact-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+84901234567" disabled>
+          </label>
+        </div>
+      </section>
+
       <section class="images" aria-label="Ảnh và hình nền">
         <article class="image-card" data-image="avatar">
           <h3>Ảnh đại diện</h3>
@@ -229,7 +255,7 @@
         </article>
         <article class="image-card" data-image="headerBackground">
           <h3>Nền phần hồ sơ</h3>
-          <p>Ảnh nền khu vực avatar và tên.</p>
+          <p>Ảnh nền khu vực avatar và tên. Khuyến nghị: <strong>1200 × 1150 px</strong> (tỉ lệ gần vuông); ảnh sẽ được cắt vừa khung.</p>
           <div class="image-actions">
             <label class="image-button">Chọn ảnh<input type="file" accept="image/*" aria-label="Chọn ảnh nền hồ sơ" disabled></label>
             <button class="clear-button" type="button" disabled>Xóa nền</button>
@@ -237,7 +263,7 @@
         </article>
         <article class="image-card" data-image="pageBackground">
           <h3>Nền bên ngoài</h3>
-          <p>Ảnh nền phía sau thẻ hồ sơ.</p>
+          <p>Ảnh nền phía sau thẻ hồ sơ. Khuyến nghị: <strong>1920 × 1080 px</strong> cho màn hình ngang hoặc <strong>1080 × 1920 px</strong> cho điện thoại; ảnh sẽ được cắt vừa màn hình.</p>
           <div class="image-actions">
             <label class="image-button">Chọn ảnh<input type="file" accept="image/*" aria-label="Chọn ảnh nền trang" disabled></label>
             <button class="clear-button" type="button" disabled>Xóa nền</button>
@@ -280,6 +306,7 @@
       { key: "footerCopy", title: "Chân trang / Footer", multiline: false }
     ];
     const defaultAvatar = "assets/profile-avatar.png";
+    const contactKeys = ["whatsapp", "zalo", "facebook", "phone"];
     const sourceFile = document.getElementById("source-file");
     const downloadButton = document.getElementById("download");
     const statusBox = document.getElementById("status");
@@ -326,6 +353,7 @@
       if (!config.vi || !config.en || !config.assets) {
         throw new Error("Cấu hình trong book.html không đầy đủ. Hãy dùng file book.html gốc.");
       }
+      config.contacts = { whatsapp: "", zalo: "", facebook: "", phone: "", ...config.contacts };
       return config;
     };
 
@@ -398,6 +426,11 @@
         input.value = value || "";
         input.disabled = false;
       });
+      contactKeys.forEach((key) => {
+        const input = document.getElementById(`contact-${key}`);
+        input.value = contentConfig.contacts[key];
+        input.disabled = false;
+      });
       document.querySelectorAll(".image-card input, .image-card button").forEach((control) => {
         control.disabled = false;
       });
@@ -462,6 +495,13 @@
     });
 
     previewLanguage.addEventListener("change", schedulePreview);
+    contactKeys.forEach((key) => {
+      document.getElementById(`contact-${key}`).addEventListener("input", (event) => {
+        if (!contentConfig) return;
+        contentConfig.contacts[key] = event.currentTarget.value.trim();
+        schedulePreview();
+      });
+    });
     downloadButton.addEventListener("click", () => {
       try {
         const html = buildHtml();

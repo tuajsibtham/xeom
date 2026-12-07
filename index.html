@@ -442,11 +442,16 @@
       "avatar": "assets/profile-avatar.png",
       "headerBackground": "",
       "pageBackground": ""
+    },
+    "contacts": {
+      "whatsapp": "",
+      "zalo": "",
+      "facebook": "",
+      "phone": ""
     }
   }</script>
   <script>
-    // Replace these values with the operator's real contact details before publishing.
-    const CONTACT = {
+    const defaultContacts = {
       whatsapp: "", // International format, digits only, e.g. 84901234567
       zalo: "",     // Full Zalo profile URL, or phone number
       facebook: "", // Facebook page/profile URL
@@ -478,7 +483,7 @@
           footerCopy: "© {year} · Cảm ơn bạn đã ghé thăm"
         },
         notices: {
-          unconfigured: "Kênh liên hệ này chưa được cấu hình. Hãy cập nhật CONTACT trong book.html trước khi đăng trang."
+          unconfigured: "Kênh liên hệ này chưa được cấu hình. Hãy thêm liên kết trong Customizer trước khi đăng trang."
         }
       },
       en: {
@@ -505,12 +510,13 @@
           footerCopy: "© {year} · Thanks for stopping by"
         },
         notices: {
-          unconfigured: "This contact link is not set up yet. Add its details to CONTACT in book.html before publishing."
+          unconfigured: "This contact link is not set up yet. Add its details in Customizer before publishing."
         }
       }
     };
 
     const customizerContent = JSON.parse(document.getElementById("customizer-content").textContent);
+    const CONTACT = { ...defaultContacts, ...customizerContent.contacts };
     const toast = document.getElementById("contact-toast");
     const gate = document.getElementById("language-gate");
     const backgroundContent = document.querySelectorAll("body > :not(#language-gate)");

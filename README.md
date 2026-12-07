@@ -6,20 +6,20 @@ Khi truy cập, khách chọn **Tiếng Việt** hoặc **English** trên màn h
 
 ## Chỉnh sửa bằng Customizer
 
-Mở `customizer.html` để tùy chỉnh trang. Nếu file `book.html` chưa được nạp tự động, chọn **Mở book.html**. Nhập nội dung Tiếng Việt và English song song, thay ảnh đại diện hoặc ảnh nền, rồi kiểm tra ở khung xem trước. Khi hoàn tất, chọn **Tải xuống book.html**; file gốc không bị ghi đè.
+Mở `customizer.html` để tùy chỉnh trang. Nếu file `book.html` chưa được nạp tự động, chọn **Mở book.html**. Nhập nội dung Tiếng Việt và English song song, cấu hình các liên kết WhatsApp, Zalo, Facebook, điện thoại, thay ảnh đại diện hoặc ảnh nền, rồi kiểm tra ở khung xem trước. Khi hoàn tất, chọn **Tải xuống book.html**; file gốc không bị ghi đè.
 
 Customizer chạy trực tiếp trên trình duyệt và không gửi dữ liệu lên máy chủ. Ảnh đã chọn được nhúng vào file tải xuống (tối đa 8 MB mỗi ảnh). Nếu chỉ thay ảnh đại diện bằng cách sửa file trực tiếp, ảnh mặc định vẫn nằm ở `assets/profile-avatar.png`.
 
-## Cấu hình liên hệ trước khi đăng
+## Thông tin liên hệ
 
-Trong phần `CONTACT` ở cuối `book.html`, điền thông tin thật:
+Nhập liên kết trong mục **Liên kết liên hệ** của `customizer.html`:
 
-- `whatsapp`: mã quốc gia và số điện thoại, chỉ gồm chữ số (ví dụ `84901234567`).
-- `zalo`: số điện thoại hoặc URL hồ sơ Zalo.
-- `facebook`: URL trang/hồ sơ Facebook.
-- `phone`: số quốc tế, ví dụ `+84901234567`.
+- `WhatsApp`: mã quốc gia và số điện thoại, chỉ gồm chữ số (ví dụ `84901234567`).
+- `Zalo`: số điện thoại hoặc URL hồ sơ Zalo.
+- `Facebook`: URL trang/hồ sơ Facebook.
+- `Điện thoại`: số quốc tế, ví dụ `+84901234567`.
 
-Kênh chưa cấu hình sẽ hiển thị thông báo thay vì dẫn đến số/tài khoản giả. Có thể sửa tên thương hiệu “Chạy Nhanh”, nội dung và mô tả SEO trực tiếp trong `book.html`.
+Kênh để trống sẽ hiển thị thông báo chưa cấu hình thay vì dẫn tới tài khoản giả. Liên kết đã nhập được lưu trong file `book.html` tải xuống cùng nội dung và ảnh đã tùy chỉnh.
 
 Ảnh đại diện mặc định nằm tại `assets/profile-avatar.png` (PNG 512 × 512, phần ngoài hình tròn trong suốt). Trang sẽ tự cắt ảnh theo khung tròn.
 
