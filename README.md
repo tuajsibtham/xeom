@@ -2,11 +2,11 @@
 
 Trang web tĩnh dạng **link-in-bio**: hồ sơ thương hiệu ở đầu trang, bốn icon ứng dụng bo góc cho WhatsApp, Zalo, Facebook và điện thoại trên cùng một hàng, cùng tiêu đề và mô tả ngắn về điều khoản/dịch vụ bên dưới. Bố cục dạng thẻ dọc, tối ưu cho mobile và nằm giữa nền mờ trên màn hình lớn. Không cần cài package hay build; mở `book.html` để xem trước.
 
-Khi truy cập, khách chọn **Tiếng Việt** hoặc **English** trên màn hình mở đầu. Nội dung, tiêu đề trang và thông báo liên hệ đều đổi theo ngôn ngữ đã chọn; lựa chọn được lưu trong trình duyệt và vẫn có thể đổi bằng nút ngôn ngữ ở góc trên hồ sơ. Màn hình chọn ngôn ngữ sẽ xuất hiện lại ở mỗi lần truy cập.
+Khi truy cập, khách chọn **Tiếng Việt**, **English**, **中文**, **Français** hoặc **हिन्दी** trên màn hình mở đầu. Nội dung, tiêu đề trang và thông báo liên hệ đều đổi theo ngôn ngữ đã chọn; lựa chọn được lưu trong trình duyệt và vẫn có thể đổi bằng nút ngôn ngữ ở góc trên hồ sơ.
 
 ## Chỉnh sửa bằng Customizer
 
-Mở `customizer.html` để tùy chỉnh trang. Nếu file `book.html` chưa được nạp tự động, chọn **Mở book.html**. Nhập nội dung Tiếng Việt và English song song, cấu hình các liên kết WhatsApp, Zalo, Facebook, điện thoại, thay ảnh đại diện hoặc ảnh nền, rồi kiểm tra ở khung xem trước. Khi hoàn tất, chọn **Tải xuống book.html**; file gốc không bị ghi đè.
+Mở `customizer.html` để tùy chỉnh trang. Nếu file `book.html` chưa được nạp tự động, chọn **Mở book.html**. Nhập nội dung bằng cả năm ngôn ngữ, cấu hình các liên kết WhatsApp, Zalo, Facebook, điện thoại, thay ảnh đại diện hoặc ảnh nền, rồi kiểm tra ở khung xem trước bằng bộ chọn ngôn ngữ. Khi hoàn tất, chọn **Tải xuống book.html**; file gốc không bị ghi đè.
 
 Customizer chạy trực tiếp trên trình duyệt và không gửi dữ liệu lên máy chủ. Ảnh đã chọn được nhúng vào file tải xuống (tối đa 8 MB mỗi ảnh). Nếu chỉ thay ảnh đại diện bằng cách sửa file trực tiếp, ảnh mặc định vẫn nằm ở `assets/profile-avatar.png`.
 

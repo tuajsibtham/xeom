@@ -89,7 +89,7 @@
     .status[data-state="error"] { border-color: #f0c4c0; background: #fff4f3; color: #983d35; }
     .language-headings, .field-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
     }
     .language-headings { margin: 18px 0 8px; }
@@ -196,7 +196,7 @@
       <span class="brand-mark" aria-hidden="true">C</span>
       <div>
         <h1>Customizer</h1>
-        <p>Chỉnh sửa song ngữ · Xem trước · Tải xuống</p>
+        <p>Chỉnh sửa đa ngôn ngữ · Xem trước · Tải xuống</p>
       </div>
     </div>
     <div class="header-actions">
@@ -211,13 +211,16 @@
     <section class="editor" aria-labelledby="editor-heading">
       <div class="intro">
         <h2 id="editor-heading">Tùy chỉnh trang của bạn</h2>
-        <p>Nhập nội dung Tiếng Việt và English song song. Thay ảnh đại diện hoặc ảnh nền, xem thay đổi ở khung bên cạnh rồi mới tải file hoàn chỉnh.</p>
+        <p>Nhập nội dung bằng Tiếng Việt, English, 中文, Français và हिन्दी. Thay ảnh đại diện hoặc ảnh nền, xem thay đổi ở khung bên cạnh rồi mới tải file hoàn chỉnh.</p>
       </div>
       <div class="status" id="status" role="status" aria-live="polite">Đang nạp book.html…</div>
 
       <div class="language-headings" aria-hidden="true">
         <span>Tiếng Việt</span>
         <span>English</span>
+        <span>中文</span>
+        <span>Français</span>
+        <span>हिन्दी</span>
       </div>
       <div id="text-fields"></div>
 
@@ -280,6 +283,9 @@
           <select id="preview-language">
             <option value="vi">Tiếng Việt</option>
             <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
           </select>
         </label>
       </div>
@@ -291,6 +297,13 @@
   </main>
 
   <script>
+    const languageOptions = [
+      { code: "vi", name: "Tiếng Việt" },
+      { code: "en", name: "English" },
+      { code: "zh", name: "中文" },
+      { code: "fr", name: "Français" },
+      { code: "hi", name: "हिन्दी" }
+    ];
     const editableFields = [
       { key: "pageTitle", title: "Tiêu đề trang / Page title", multiline: false },
       { key: "metaDescription", title: "Mô tả SEO / SEO description", multiline: true },
@@ -315,6 +328,56 @@
     let originalHtml = "";
     let contentConfig = null;
     let previewTimer = 0;
+    const addedLanguageTemplates = {
+      zh: {
+        pageTitle: "萨帕摩托车出租车",
+        metaDescription: "联系我预订萨帕摩托车出租车",
+        text: {
+          brandName: "萨帕摩托车出租车",
+          profileName: "萨帕摩托车司机",
+          profileIntro: "大家好，我是友好的摩托车出租车司机！如果您需要乘车，请通过下面的链接联系我。",
+          profileDescription: "本地摩托车出行 · 愉快出行，平安抵达",
+          profileStatus: "随时准备陪您出发",
+          linksTitle: "联系并预订行程",
+          linksDescription: "选择您常用的联系方式，开始您的行程。",
+          termsTitle: "服务条款",
+          termsSummary: "本页面帮助您联系司机。出发前请直接确认行程和价格，佩戴头盔并遵守交通法规。",
+          footerCopy: "感谢您的访问"
+        }
+      },
+      fr: {
+        pageTitle: "Taxi moto de Sapa",
+        metaDescription: "Contactez-moi pour réserver un taxi moto à Sapa",
+        text: {
+          brandName: "Taxi moto de Sapa",
+          profileName: "Chauffeur moto de Sapa",
+          profileIntro: "Bonjour à toutes et à tous ! Je suis votre sympathique chauffeur de taxi moto. Pour réserver un trajet, contactez-moi via les liens ci-dessous.",
+          profileDescription: "Trajets locaux à moto · Profitez du trajet, arrivez en sécurité",
+          profileStatus: "Prêt à vous accompagner",
+          linksTitle: "Me contacter et réserver",
+          linksDescription: "Choisissez votre moyen de contact préféré pour commencer votre trajet.",
+          termsTitle: "Conditions et services",
+          termsSummary: "Cette page vous met en relation avec un chauffeur. Confirmez directement le trajet et le tarif avant le départ, portez un casque et respectez le code de la route.",
+          footerCopy: "Merci de votre visite"
+        }
+      },
+      hi: {
+        pageTitle: "सापा मोटरबाइक टैक्सी",
+        metaDescription: "सापा मोटरबाइक टैक्सी बुक करने के लिए मुझसे संपर्क करें",
+        text: {
+          brandName: "सापा मोटरबाइक टैक्सी",
+          profileName: "सापा मोटरबाइक चालक",
+          profileIntro: "नमस्ते! मैं आपका दोस्ताना मोटरबाइक टैक्सी चालक हूँ। सवारी के लिए नीचे दिए गए लिंक से मुझसे संपर्क करें।",
+          profileDescription: "स्थानीय मोटरबाइक सवारी · सफ़र का आनंद लें, सुरक्षित पहुँचें",
+          profileStatus: "आपकी सवारी के लिए तैयार",
+          linksTitle: "संपर्क करें और सवारी बुक करें",
+          linksDescription: "अपनी पसंद का संपर्क माध्यम चुनें और सवारी शुरू करें।",
+          termsTitle: "नियम और सेवाएँ",
+          termsSummary: "यह पेज आपको चालक से जोड़ता है। रवाना होने से पहले सवारी और किराया सीधे तय करें, हेलमेट पहनें और यातायात नियमों का पालन करें।",
+          footerCopy: "आने के लिए धन्यवाद"
+        }
+      }
+    };
 
     const setStatus = (message, isError) => {
       statusBox.textContent = message;
@@ -323,7 +386,7 @@
 
     const fieldElement = (field, language) => {
       const wrapper = document.createElement("label");
-      const languageName = language === "vi" ? "Tiếng Việt" : "English";
+      const languageName = languageOptions.find((option) => option.code === language).name;
       const control = document.createElement(field.multiline ? "textarea" : "input");
       control.dataset.key = field.key;
       control.dataset.language = language;
@@ -341,7 +404,7 @@
       heading.textContent = field.title;
       const row = document.createElement("div");
       row.className = "field-row";
-      row.append(fieldElement(field, "vi"), fieldElement(field, "en"));
+      languageOptions.forEach(({ code }) => row.append(fieldElement(field, code)));
       card.append(heading, row);
       document.getElementById("text-fields").append(card);
     });
@@ -353,6 +416,9 @@
       if (!config.vi || !config.en || !config.assets) {
         throw new Error("Cấu hình trong book.html không đầy đủ. Hãy dùng file book.html gốc.");
       }
+      languageOptions.slice(2).forEach(({ code }) => {
+        if (!config[code]) config[code] = JSON.parse(JSON.stringify(addedLanguageTemplates[code]));
+      });
       config.contacts = { whatsapp: "", zalo: "", facebook: "", phone: "", ...config.contacts };
       return config;
     };
