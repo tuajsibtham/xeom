@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a45">
+  <title>Customizer — Chạy Nhanh</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17211d;
+      background: #edf1f0;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px clamp(18px, 4vw, 48px);
+      color: #fff;
+      background: linear-gradient(110deg, #263a45, #435561);
+      box-shadow: 0 5px 24px #1c30351c;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 13px;
+      background: #c9f36a;
+      color: #17211d;
+      font-size: 19px;
+      font-weight: 900;
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -.04em; }
+    .brand p { margin: 3px 0 0; color: #d1dbdc; font-size: 12px; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .load-control, .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid #ffffff50;
+      border-radius: 11px;
+      color: white;
+      background: #ffffff12;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .load-control:hover, .download-button:hover { transform: translateY(-1px); background: #ffffff25; }
+    .download-button { border-color: #c9f36a; background: #c9f36a; color: #17211d; }
+    .download-button:hover { background: #d5f78c; }
+    .download-button:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .load-control input { display: none; }
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+      align-items: start;
+      gap: clamp(20px, 4vw, 48px);
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 28px clamp(16px, 4vw, 48px) 48px;
+    }
+    .editor { min-width: 0; }
+    .intro { margin: 0 0 18px; }
+    .intro h2 { margin: 0; font-size: 23px; letter-spacing: -.05em; }
+    .intro p { margin: 6px 0 0; color: #68736d; font-size: 13px; line-height: 1.55; }
+    .status {
+      margin: 18px 0;
+      padding: 12px 14px;
+      border: 1px solid #dce5dc;
+      border-radius: 12px;
+      background: #f8fbf5;
+      color: #526250;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .status[data-state="error"] { border-color: #f0c4c0; background: #fff4f3; color: #983d35; }
+    .language-headings, .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .language-headings { margin: 18px 0 8px; }
+    .language-headings span {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #dce6e2;
+      color: #41534b;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .field-card, .image-card, .preview-card {
+      border: 1px solid #e0e6e2;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 26px #263a4510;
+    }
+    .field-card { margin-bottom: 12px; padding: 15px; }
+    .field-card h3, .image-card h3 { margin: 0 0 10px; font-size: 13px; font-weight: 800; }
+    .field-row label { display: grid; gap: 6px; min-width: 0; }
+    .field-row label span { color: #78827d; font-size: 10px; font-weight: 750; }
+    .field-row input, .field-row textarea {
+      width: 100%;
+      min-height: 39px;
+      padding: 9px 10px;
+      border: 1px solid #dfe5e1;
+      border-radius: 9px;
+      outline: none;
+      color: #17211d;
+      background: #fcfdfc;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .field-row textarea { min-height: 68px; resize: vertical; }
+    .field-row input:focus, .field-row textarea:focus { border-color: #6d9477; box-shadow: 0 0 0 3px #8db99625; }
+    .images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+    .image-card { min-width: 0; padding: 13px; }
+    .contact-fields { margin-top: 20px; }
+    .contact-fields > p { margin: -4px 0 12px; color: #78827d; font-size: 11px; line-height: 1.5; }
+    .contact-fields .field-row input { min-height: 42px; }
+    .image-card p { min-height: 31px; margin: -4px 0 11px; color: #78827d; font-size: 10px; line-height: 1.45; }
+    .image-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .image-button, .clear-button {
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid #dbe3dd;
+      border-radius: 8px;
+      color: #33463b;
+      background: #f8faf8;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .image-button:hover, .clear-button:hover { border-color: #8ca897; background: #eef5ef; }
+    .image-card input { display: none; }
+    .preview-area { position: sticky; top: 18px; min-width: 0; }
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 10px;
+    }
+    .preview-toolbar h2 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+    .preview-toolbar label { display: flex; align-items: center; gap: 7px; color: #65726b; font-size: 11px; font-weight: 700; }
+    .preview-toolbar select { min-height: 34px; padding: 0 9px; border: 1px solid #d6dfd9; border-radius: 8px; background: #fff; color: #263a32; }
+    .preview-card { padding: 11px; background: #dce2e1; }
+    .preview-frame {
+      display: block;
+      width: min(100%, 400px);
+      height: min(82vh, 900px);
+      min-height: 660px;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 11px;
+      background: white;
+      box-shadow: 0 8px 28px #17211d25;
+    }
+    .small-note { margin: 11px 2px 0; color: #78827d; font-size: 10px; line-height: 1.5; }
+    @media (max-width: 900px) {
+      .page-layout { grid-template-columns: minmax(0, 1fr); }
+      .preview-area { position: static; grid-row: 1; }
+      .preview-frame { height: 760px; }
+    }
+    @media (max-width: 600px) {
+      .app-header { align-items: flex-start; flex-direction: column; }
+      .header-actions { width: 100%; }
+      .header-actions > * { flex: 1; }
+      .page-layout { padding-top: 18px; }
+      .images { grid-template-columns: 1fr; }
+      .image-card p { min-height: 0; }
+      .field-card { padding: 12px; }
+      .field-row, .language-headings { gap: 7px; }
+      .field-row input, .field-row textarea { padding: 8px; font-size: 11px; }
+      .preview-frame { min-height: 660px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <div>
+        <h1>Customizer</h1>
+        <p>Chỉnh sửa song ngữ · Xem trước · Tải xuống</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <label class="load-control">Mở book.html
+        <input id="source-file" type="file" accept=".html,text/html" aria-label="Chọn file book.html">
+      </label>
+      <button class="download-button" id="download" type="button" disabled>Tải xuống book.html</button>
+    </div>
+  </header>
+
+  <main class="page-layout">
+    <section class="editor" aria-labelledby="editor-heading">
+      <div class="intro">
+        <h2 id="editor-heading">Tùy chỉnh trang của bạn</h2>
+        <p>Nhập nội dung Tiếng Việt và English song song. Thay ảnh đại diện hoặc ảnh nền, xem thay đổi ở khung bên cạnh rồi mới tải file hoàn chỉnh.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite">Đang nạp book.html…</div>
+
+      <div class="language-headings" aria-hidden="true">
+        <span>Tiếng Việt</span>
+        <span>English</span>
+      </div>
+      <div id="text-fields"></div>
+
+      <section class="field-card contact-fields" aria-labelledby="contact-settings-title">
+        <h3 id="contact-settings-title">Liên kết liên hệ</h3>
+        <p>Nhập số điện thoại hoặc URL hồ sơ cho từng kênh. Để trống kênh nào thì nút tương ứng sẽ báo chưa được cấu hình.</p>
+        <div class="field-row">
+          <label>
+            <span>WhatsApp · mã quốc gia + số, chỉ chữ số</span>
+            <input id="contact-whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="84901234567" disabled>
+          </label>
+          <label>
+            <span>Zalo · số điện thoại hoặc URL hồ sơ</span>
+            <input id="contact-zalo" type="text" inputmode="url" autocomplete="url" placeholder="0901234567 hoặc https://zalo.me/…" disabled>
+          </label>
+          <label>
+            <span>Facebook · URL trang hoặc hồ sơ</span>
+            <input id="contact-facebook" type="url" inputmode="url" autocomplete="url" placeholder="https://facebook.com/…" disabled>
+          </label>
+          <label>
+            <span>Điện thoại · số quốc tế</span>
+            <input id="contact-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+84901234567" disabled>
+          </label>
+        </div>
+      </section>
+
+      <section class="images" aria-label="Ảnh và hình nền">
+        <article class="image-card" data-image="avatar">
+          <h3>Ảnh đại diện</h3>
+          <p>Ảnh vuông sẽ tự cắt thành hình tròn.</p>
+          <div class="image-actions">
+            <label class="image-button">Chọn ảnh<input type="file" accept="image/*" aria-label="Chọn ảnh đại diện" disabled></label>
+              <button class="clear-button" type="button" disabled>Mặc định</button>
+          </div>
+        </article>
+        <article class="image-card" data-image="headerBackground">
+          <h3>Nền phần hồ sơ</h3>
+          <p>Ảnh nền khu vực avatar và tên. Khuyến nghị: <strong>1200 × 1150 px</strong> (tỉ lệ gần vuông); ảnh sẽ được cắt vừa khung.</p>
+          <div class="image-actions">
+            <label class="image-button">Chọn ảnh<input type="file" accept="image/*" aria-label="Chọn ảnh nền hồ sơ" disabled></label>
+            <button class="clear-button" type="button" disabled>Xóa nền</button>
+          </div>
+        </article>
+        <article class="image-card" data-image="pageBackground">
+          <h3>Nền bên ngoài</h3>
+          <p>Ảnh nền phía sau thẻ hồ sơ. Khuyến nghị: <strong>1920 × 1080 px</strong> cho màn hình ngang hoặc <strong>1080 × 1920 px</strong> cho điện thoại; ảnh sẽ được cắt vừa màn hình.</p>
+          <div class="image-actions">
+            <label class="image-button">Chọn ảnh<input type="file" accept="image/*" aria-label="Chọn ảnh nền trang" disabled></label>
+            <button class="clear-button" type="button" disabled>Xóa nền</button>
+          </div>
+        </article>
+      </section>
+      <p class="small-note">Ảnh được nhúng trực tiếp vào file tải xuống (tối đa 8 MB mỗi ảnh). Customizer không gửi dữ liệu lên máy chủ.</p>
+    </section>
+
+    <aside class="preview-area" aria-label="Xem trước trang">
+      <div class="preview-toolbar">
+        <h2>Xem trước trực tiếp</h2>
+        <label for="preview-language">Ngôn ngữ
+          <select id="preview-language">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </div>
+      <div class="preview-card">
+        <iframe class="preview-frame" id="preview" title="Xem trước book.html" sandbox="allow-scripts"></iframe>
+      </div>
+      <p class="small-note">Khung xem trước có thể tương tác được, nhưng các liên kết bên trong sẽ không mở website ngoài.</p>
+    </aside>
+  </main>
+
+  <script>
+    const editableFields = [
+      { key: "pageTitle", title: "Tiêu đề trang / Page title", multiline: false },
+      { key: "metaDescription", title: "Mô tả SEO / SEO description", multiline: true },
+      { key: "brandName", title: "Tên thương hiệu / Brand name", multiline: false },
+      { key: "profileName", title: "Tên hồ sơ / Profile name", multiline: false },
+      { key: "profileIntro", title: "Giới thiệu khi nhấn tên / Name introduction", multiline: true },
+      { key: "profileDescription", title: "Dòng mô tả hồ sơ / Profile tagline", multiline: false },
+      { key: "profileStatus", title: "Trạng thái / Status", multiline: false },
+      { key: "linksTitle", title: "Tiêu đề liên hệ / Contact heading", multiline: false },
+      { key: "linksDescription", title: "Mô tả liên hệ / Contact description", multiline: false },
+      { key: "termsTitle", title: "Tiêu đề điều khoản / Terms heading", multiline: false },
+      { key: "termsSummary", title: "Nội dung điều khoản / Terms text", multiline: true },
+      { key: "footerCopy", title: "Chân trang / Footer", multiline: false }
+    ];
+    const defaultAvatar = "assets/profile-avatar.png";
+    const contactKeys = ["whatsapp", "zalo", "facebook", "phone"];
+    const sourceFile = document.getElementById("source-file");
+    const downloadButton = document.getElementById("download");
+    const statusBox = document.getElementById("status");
+    const previewFrame = document.getElementById("preview");
+    const previewLanguage = document.getElementById("preview-language");
+    let originalHtml = "";
+    let contentConfig = null;
+    let previewTimer = 0;
+
+    const setStatus = (message, isError) => {
+      statusBox.textContent = message;
+      statusBox.dataset.state = isError ? "error" : "ready";
+    };
+
+    const fieldElement = (field, language) => {
+      const wrapper = document.createElement("label");
+      const languageName = language === "vi" ? "Tiếng Việt" : "English";
+      const control = document.createElement(field.multiline ? "textarea" : "input");
+      control.dataset.key = field.key;
+      control.dataset.language = language;
+      control.setAttribute("aria-label", `${field.title} — ${languageName}`);
+      control.disabled = true;
+      if (!field.multiline) control.type = "text";
+      wrapper.append(control);
+      return wrapper;
+    };
+
+    editableFields.forEach((field) => {
+      const card = document.createElement("section");
+      card.className = "field-card";
+      const heading = document.createElement("h3");
+      heading.textContent = field.title;
+      const row = document.createElement("div");
+      row.className = "field-row";
+      row.append(fieldElement(field, "vi"), fieldElement(field, "en"));
+      card.append(heading, row);
+      document.getElementById("text-fields").append(card);
+    });
+
+    const readConfig = (doc) => {
+      const element = doc.getElementById("customizer-content");
+      if (!element) throw new Error("book.html không có cấu hình nội dung mà Customizer cần.");
+      const config = JSON.parse(element.textContent);
+      if (!config.vi || !config.en || !config.assets) {
+        throw new Error("Cấu hình trong book.html không đầy đủ. Hãy dùng file book.html gốc.");
+      }
+      config.contacts = { whatsapp: "", zalo: "", facebook: "", phone: "", ...config.contacts };
+      return config;
+    };
+
+    const buildHtml = () => {
+      if (!originalHtml || !contentConfig) throw new Error("Hãy nạp book.html trước khi chỉnh sửa.");
+      const doc = new DOMParser().parseFromString(originalHtml, "text/html");
+      const configElement = doc.getElementById("customizer-content");
+      if (!configElement) throw new Error("Không tìm thấy vùng cấu hình trong book.html.");
+      configElement.textContent = JSON.stringify(contentConfig, null, 2).replace(/</g, "\\u003c");
+
+      doc.title = contentConfig.vi.pageTitle;
+      doc.getElementById("page-description").content = contentConfig.vi.metaDescription;
+      doc.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (Object.prototype.hasOwnProperty.call(contentConfig.vi.text, key)) {
+          element.textContent = contentConfig.vi.text[key].replace("{year}", new Date().getFullYear());
+        }
+      });
+
+      const avatar = doc.querySelector(".profile-art img");
+      avatar.setAttribute("src", contentConfig.assets.avatar || defaultAvatar);
+      const backgroundRules = [];
+      if (contentConfig.assets.headerBackground) {
+        backgroundRules.push(`.profile-top{background-image:linear-gradient(145deg,rgba(33,50,59,.42),rgba(30,46,54,.6)),url("${contentConfig.assets.headerBackground}");background-position:center;background-size:cover;}`);
+      }
+      if (contentConfig.assets.pageBackground) {
+        backgroundRules.push(`body{background-image:linear-gradient(145deg,rgba(49,67,77,.18),rgba(38,58,69,.34)),url("${contentConfig.assets.pageBackground}");background-position:center;background-size:cover;background-attachment:fixed;}body:before{opacity:0;}`);
+      }
+      doc.getElementById("customizer-backgrounds").textContent = backgroundRules.join("\n");
+      return `<!doctype html>\n${doc.documentElement.outerHTML}`;
+    };
+
+    const makePreviewHtml = (html) => {
+      const clickLanguage = `<script>document.querySelector('[data-language-choice="${previewLanguage.value}"]').click();<\/script>`;
+      return html.replace("</body>", `${clickLanguage}</body>`);
+    };
+
+    const refreshPreview = () => {
+      if (!originalHtml) return;
+      try {
+        previewFrame.srcdoc = makePreviewHtml(buildHtml());
+        downloadButton.disabled = false;
+        setStatus("Đã nạp book.html. Các thay đổi đang được xem trước; tải xuống khi bạn đã hoàn tất.", false);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    };
+
+    const schedulePreview = () => {
+      window.clearTimeout(previewTimer);
+      previewTimer = window.setTimeout(refreshPreview, 120);
+    };
+
+    const loadHtml = (html, sourceName) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      if (!doc.querySelector(".profile-card") || !doc.querySelector(".profile-art img")) {
+        throw new Error("File đã chọn không giống trang book.html.");
+      }
+      const config = readConfig(doc);
+      if (!config.assets.avatar) {
+        config.assets.avatar = doc.querySelector(".profile-art img").getAttribute("src") || defaultAvatar;
+      }
+      originalHtml = html;
+      contentConfig = config;
+      document.querySelectorAll("[data-key][data-language]").forEach((input) => {
+        const { key, language } = input.dataset;
+        const value = key === "pageTitle" || key === "metaDescription"
+          ? contentConfig[language][key]
+          : contentConfig[language].text[key];
+        input.value = value || "";
+        input.disabled = false;
+      });
+      contactKeys.forEach((key) => {
+        const input = document.getElementById(`contact-${key}`);
+        input.value = contentConfig.contacts[key];
+        input.disabled = false;
+      });
+      document.querySelectorAll(".image-card input, .image-card button").forEach((control) => {
+        control.disabled = false;
+      });
+      downloadButton.disabled = false;
+      refreshPreview();
+      setStatus(`Đã nạp ${sourceName}. Chỉnh sửa nội dung và ảnh, sau đó tải xuống khi hoàn tất.`, false);
+    };
+
+    const readImage = (file) => new Promise((resolve, reject) => {
+      if (!file.type.startsWith("image/")) {
+        reject(new Error("Vui lòng chọn một file hình ảnh."));
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        reject(new Error("Ảnh vượt quá giới hạn 8 MB."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        if (typeof reader.result !== "string") {
+          reject(new Error("Không đọc được ảnh đã chọn."));
+          return;
+        }
+        resolve(reader.result);
+      });
+      reader.addEventListener("error", () => reject(new Error("Không đọc được ảnh đã chọn.")));
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll(".image-card").forEach((card) => {
+      const key = card.dataset.image;
+      const input = card.querySelector('input[type="file"]');
+      input.addEventListener("change", async () => {
+        const [file] = input.files;
+        if (!file) return;
+        try {
+          contentConfig.assets[key] = await readImage(file);
+          schedulePreview();
+          setStatus(`Đã chọn ảnh “${file.name}”. Ảnh sẽ được nhúng trong file tải xuống.`, false);
+        } catch (error) {
+          setStatus(error.message, true);
+        } finally {
+          input.value = "";
+        }
+      });
+      card.querySelector(".clear-button").addEventListener("click", () => {
+        contentConfig.assets[key] = key === "avatar" ? defaultAvatar : "";
+        schedulePreview();
+        setStatus(key === "avatar" ? "Đã khôi phục ảnh đại diện mặc định." : "Đã xóa ảnh nền.", false);
+      });
+    });
+
+    sourceFile.addEventListener("change", async () => {
+      const [file] = sourceFile.files;
+      if (!file) return;
+      try {
+        loadHtml(await file.text(), file.name);
+      } catch (error) {
+        downloadButton.disabled = true;
+        setStatus(error.message, true);
+      }
+    });
+
+    previewLanguage.addEventListener("change", schedulePreview);
+    contactKeys.forEach((key) => {
+      document.getElementById(`contact-${key}`).addEventListener("input", (event) => {
+        if (!contentConfig) return;
+        contentConfig.contacts[key] = event.currentTarget.value.trim();
+        schedulePreview();
+      });
+    });
+    downloadButton.addEventListener("click", () => {
+      try {
+        const html = buildHtml();
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "book.html";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+        setStatus("Đã tạo file book.html. Kiểm tra thư mục tải xuống của bạn.", false);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+
+    fetch("./book.html", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Không thể nạp book.html (HTTP ${response.status}).`);
+        return response.text();
+      })
+      .then((html) => loadHtml(html, "book.html"))
+      .catch((error) => setStatus(`${error.message} Chọn “Mở book.html” để nạp file gốc. Dùng Live Server hoặc máy chủ local để tự nạp file.`, false));
+
+    document.querySelectorAll("[data-key][data-language]").forEach((input) => {
+      input.addEventListener("input", () => {
+        if (!contentConfig) return;
+        const { key, language } = input.dataset;
+        if (key === "pageTitle" || key === "metaDescription") {
+          contentConfig[language][key] = input.value;
+        } else {
+          contentConfig[language].text[key] = input.value;
+        }
+        schedulePreview();
+      });
+    });
+  </script>
+</body>
+</html>
