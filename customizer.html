@@ -237,6 +237,10 @@
             <input id="contact-zalo" type="text" inputmode="url" autocomplete="url" placeholder="0901234567 hoặc https://zalo.me/…" disabled>
           </label>
           <label>
+            <span>WeChat · ID WeChat hoặc URL hồ sơ</span>
+            <input id="contact-wechat" type="text" inputmode="url" autocomplete="url" placeholder="WeChat ID hoặc https://…" disabled>
+          </label>
+          <label>
             <span>Facebook · URL trang hoặc hồ sơ</span>
             <input id="contact-facebook" type="url" inputmode="url" autocomplete="url" placeholder="https://facebook.com/…" disabled>
           </label>
@@ -319,7 +323,7 @@
       { key: "footerCopy", title: "Chân trang / Footer", multiline: false }
     ];
     const defaultAvatar = "assets/profile-avatar.png";
-    const contactKeys = ["whatsapp", "zalo", "facebook", "phone"];
+    const contactKeys = ["whatsapp", "zalo", "wechat", "facebook", "phone"];
     const sourceFile = document.getElementById("source-file");
     const downloadButton = document.getElementById("download");
     const statusBox = document.getElementById("status");
@@ -419,7 +423,7 @@
       languageOptions.slice(2).forEach(({ code }) => {
         if (!config[code]) config[code] = JSON.parse(JSON.stringify(addedLanguageTemplates[code]));
       });
-      config.contacts = { whatsapp: "", zalo: "", facebook: "", phone: "", ...config.contacts };
+      config.contacts = { whatsapp: "", zalo: "", wechat: "", facebook: "", phone: "", ...config.contacts };
       return config;
     };
 
