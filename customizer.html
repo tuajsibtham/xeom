@@ -144,6 +144,19 @@
     }
     .image-button:hover, .clear-button:hover { border-color: #8ca897; background: #eef5ef; }
     .image-card input { display: none; }
+    .pwa-icon-preview {
+      display: block;
+      width: 88px;
+      height: 88px;
+      margin: 0 0 11px;
+      padding: 8px;
+      border-radius: 20px;
+      background: #34444d;
+      object-fit: contain;
+    }
+    .pwa-icon-downloads { margin-top: 8px; }
+    .pwa-icon-help { margin-top: 8px !important; }
+    .pwa-icon-help code { color: #435561; font-weight: 700; }
     .preview-area { position: sticky; top: 18px; min-width: 0; }
     .preview-toolbar {
       display: flex;
@@ -211,7 +224,7 @@
     <section class="editor" aria-labelledby="editor-heading">
       <div class="intro">
         <h2 id="editor-heading">Tùy chỉnh trang của bạn</h2>
-        <p>Nhập nội dung bằng Tiếng Việt, English, 中文, Français và हिन्दी. Thay ảnh đại diện hoặc ảnh nền, xem thay đổi ở khung bên cạnh rồi mới tải file hoàn chỉnh.</p>
+        <p>Nhập nội dung bằng Tiếng Việt, English, 中文, Français và हिन्दी. Thay ảnh đại diện, ảnh nền hoặc icon PWA, xem thay đổi rồi tải file hoàn chỉnh.</p>
       </div>
       <div class="status" id="status" role="status" aria-live="polite">Đang nạp book.html…</div>
 
@@ -276,6 +289,21 @@
             <button class="clear-button" type="button" disabled>Xóa nền</button>
           </div>
         </article>
+        <article class="image-card" data-image="pwaIcon">
+          <h3>Icon ứng dụng PWA</h3>
+          <p>Chọn ảnh vuông hoặc ảnh bất kỳ. Icon được đặt giữa nền màu thương hiệu, có vùng đệm an toàn.</p>
+          <img class="pwa-icon-preview" id="pwa-icon-preview" src="assets/profile-avatar.png" alt="Xem trước icon ứng dụng PWA">
+          <div class="image-actions">
+            <label class="image-button">Chọn icon<input type="file" accept="image/*" aria-label="Chọn icon ứng dụng PWA" disabled></label>
+            <button class="clear-button" type="button" disabled>Mặc định</button>
+          </div>
+          <div class="image-actions pwa-icon-downloads" aria-label="Tải icon PWA theo kích thước">
+            <button class="clear-button" type="button" data-pwa-icon-size="180" disabled>Tải PNG 180</button>
+            <button class="clear-button" type="button" data-pwa-icon-size="192" disabled>Tải PNG 192</button>
+            <button class="clear-button" type="button" data-pwa-icon-size="512" disabled>Tải PNG 512</button>
+          </div>
+          <p class="pwa-icon-help">Tải cả 3 file PNG và thay các file cùng tên trong thư mục <code>assets/</code> trước khi triển khai.</p>
+        </article>
       </section>
       <p class="small-note">Ảnh được nhúng trực tiếp vào file tải xuống (tối đa 8 MB mỗi ảnh). Customizer không gửi dữ liệu lên máy chủ.</p>
     </section>
@@ -323,7 +351,9 @@
       { key: "footerCopy", title: "Chân trang / Footer", multiline: false }
     ];
     const defaultAvatar = "assets/profile-avatar.png";
+    const defaultPwaIcon = defaultAvatar;
     const contactKeys = ["whatsapp", "zalo", "wechat", "facebook", "phone"];
+    const pwaIconPreview = document.getElementById("pwa-icon-preview");
     const sourceFile = document.getElementById("source-file");
     const downloadButton = document.getElementById("download");
     const statusBox = document.getElementById("status");
@@ -420,6 +450,7 @@
       if (!config.vi || !config.en || !config.assets) {
         throw new Error("Cấu hình trong book.html không đầy đủ. Hãy dùng file book.html gốc.");
       }
+      if (!config.assets.pwaIcon) config.assets.pwaIcon = defaultPwaIcon;
       languageOptions.slice(2).forEach(({ code }) => {
         if (!config[code]) config[code] = JSON.parse(JSON.stringify(addedLanguageTemplates[code]));
       });
@@ -486,6 +517,7 @@
       if (!config.assets.avatar) {
         config.assets.avatar = doc.querySelector(".profile-art img").getAttribute("src") || defaultAvatar;
       }
+      pwaIconPreview.src = config.assets.pwaIcon;
       originalHtml = html;
       contentConfig = config;
       document.querySelectorAll("[data-key][data-language]").forEach((input) => {
@@ -538,8 +570,11 @@
         if (!file) return;
         try {
           contentConfig.assets[key] = await readImage(file);
+          if (key === "pwaIcon") pwaIconPreview.src = contentConfig.assets.pwaIcon;
           schedulePreview();
-          setStatus(`Đã chọn ảnh “${file.name}”. Ảnh sẽ được nhúng trong file tải xuống.`, false);
+          setStatus(key === "pwaIcon"
+            ? `Đã chọn icon “${file.name}”. Tải các kích thước PNG bên dưới để cập nhật icon cài đặt PWA.`
+            : `Đã chọn ảnh “${file.name}”. Ảnh sẽ được nhúng trong file tải xuống.`, false);
         } catch (error) {
           setStatus(error.message, true);
         } finally {
@@ -547,9 +582,61 @@
         }
       });
       card.querySelector(".clear-button").addEventListener("click", () => {
-        contentConfig.assets[key] = key === "avatar" ? defaultAvatar : "";
+        contentConfig.assets[key] = key === "avatar" || key === "pwaIcon" ? defaultAvatar : "";
+        if (key === "pwaIcon") pwaIconPreview.src = defaultPwaIcon;
         schedulePreview();
-        setStatus(key === "avatar" ? "Đã khôi phục ảnh đại diện mặc định." : "Đã xóa ảnh nền.", false);
+        setStatus(key === "avatar" || key === "pwaIcon"
+          ? "Đã khôi phục ảnh mặc định."
+          : "Đã xóa ảnh nền.", false);
+      });
+    });
+
+    const createPwaIconBlob = (size) => new Promise((resolve, reject) => {
+      const image = new Image();
+      image.addEventListener("load", () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d");
+        if (!context) {
+          reject(new Error("Không thể tạo icon trên trình duyệt này."));
+          return;
+        }
+        context.fillStyle = "#34444d";
+        context.fillRect(0, 0, size, size);
+        const scale = Math.min(size * 0.8 / image.naturalWidth, size * 0.8 / image.naturalHeight);
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error("Không thể xuất ảnh icon PNG."));
+            return;
+          }
+          resolve(blob);
+        }, "image/png");
+      });
+      image.addEventListener("error", () => reject(new Error("Không thể đọc ảnh icon đã chọn.")));
+      image.src = contentConfig.assets.pwaIcon;
+    });
+
+    document.querySelectorAll("[data-pwa-icon-size]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const size = Number(button.dataset.pwaIconSize);
+        try {
+          const blob = await createPwaIconBlob(size);
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `pwa-icon-${size}.png`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+          setStatus(`Đã tải pwa-icon-${size}.png. Thay file cùng tên trong thư mục assets/.`, false);
+        } catch (error) {
+          setStatus(error.message, true);
+        }
       });
     });
 

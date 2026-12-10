@@ -1,0 +1,25 @@
+{
+  "name": "Xe Ôm Sapa 24h",
+  "short_name": "Xe Ôm Sapa",
+  "description": "Xe Ôm Sapa 24 Giờ",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#34444d",
+  "theme_color": "#34444d",
+  "icons": [
+    {
+      "src": "assets/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
