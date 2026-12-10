@@ -42,3 +42,7 @@ Trang chính khai báo `manifest.webmanifest` và các icon trong `assets/`. Khi
 ### Tự động triển khai bằng Git
 
 Đưa `index.html`, `customizer.html`, `manifest.webmanifest` và thư mục `assets/` vào repository, sau đó tại **Workers & Pages → Create → Pages → Connect to Git** chọn repository đó. Chọn **None** cho framework preset, để trống build command và đặt build output directory là `/` (thư mục gốc). Mỗi lần push, Cloudflare Pages sẽ tự triển khai lại.
+
+### Netlify
+
+Với deploy từ Git, chọn đúng repository chứa `index.html`, `manifest.webmanifest` và thư mục `assets/`; để trống **Build command** và đặt **Publish directory** là `.` nếu các file nằm ở thư mục gốc. Nếu dùng thư mục publish riêng như `dist`, phải đưa cả `manifest.webmanifest` và `assets/` vào thư mục đó. Sau khi deploy, kiểm tra các URL `/manifest.webmanifest`, `/assets/pwa-icon-180.png`, `/assets/pwa-icon-192.png` và `/assets/pwa-icon-512.png` đều mở được (HTTP 200). Nếu thay icon mà iPhone vẫn hiện ảnh cũ, xóa biểu tượng đã thêm khỏi màn hình chính rồi thêm lại từ Safari.
